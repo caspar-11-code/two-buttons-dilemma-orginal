@@ -6104,9 +6104,16 @@
     // Track which essay is currently open (for re-render on language switch)
     let currentEssayId = null;
 
+    // Link back to gamestheory.org carries the language (en/pl), so the hub opens in the same one.
+    function syncHomeLang(lang) {
+      const home = document.querySelector('a.home-top');
+      if (home) home.href = 'https://gamestheory.org/' + (lang === 'pl' || lang === 'en' ? '?lang=' + lang : '');
+    }
+
     function setLang(lang) {
       currentLang = lang;
       document.documentElement.lang = lang;
+      syncHomeLang(lang);
       document.getElementById('lang-en').classList.toggle('active', lang === 'en');
       document.getElementById('lang-pl').classList.toggle('active', lang === 'pl');
       document.getElementById('lang-fr').classList.toggle('active', lang === 'fr');
@@ -7314,6 +7321,7 @@
       if (detectedLang !== 'en') {
         setLang(detectedLang);
       } else {
+        syncHomeLang('en');
         renderIntro();
         renderLiveBanner();
       }
