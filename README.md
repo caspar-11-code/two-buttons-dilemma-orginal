@@ -74,6 +74,8 @@ Concrete coordination dilemmas with the same threshold structure as the core gam
 9. **The climate strike**: emissions reduction · 50%
 10. **The uprising**: occupied city · 50%
 
+Each one has its own drawn scene (blue figures cooperate, red ones look after themselves). The start screen shows all ten: the next open question on a large card, the others as picture tiles with your answers.
+
 After answering scenarios, the **Choice Summary** view shows:
 - Your cooperation pattern (X of Y answered)
 - All ten scenarios as icons (blue: cooperated, red: defected, grey: not answered yet)
@@ -302,6 +304,8 @@ Konkretne dylematy koordynacyjne o tej samej strukturze progowej co główna gra
 8. **Czarna lista**: molestowanie · 50%
 9. **Strajk klimatyczny**: redukcja emisji · 50%
 10. **Powstanie**: okupowane miasto · 50%
+
+Każdy ma własną, narysowaną scenę (niebiescy współpracują, czerwoni dbają o siebie). Na ekranie startowym widać wszystkie dziesięć: następne pytanie na dużej karcie, pozostałe jako kafelki z obrazkiem i Twoją odpowiedzią.
 
 Po odpowiedzi widać **Podsumowanie wyborów**:
 - Wzorzec kooperacji (X z Y odpowiedzianych)
