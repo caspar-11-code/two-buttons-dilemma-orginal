@@ -2,7 +2,9 @@
 
 **An interactive moral dilemma · A test of who you become when no one is watching.**
 
-🌐 Live: [gamestheory.org](https://gamestheory.org)
+[![Two buttons, one choice: if more than half of humanity picks blue, everyone lives; if not, only red lives](og-image.png)](https://twobuttons.gamestheory.org)
+
+🌐 Live: [twobuttons.gamestheory.org](https://twobuttons.gamestheory.org)
 🌍 EN · PL · FR (auto-detect, manual override, `?lang=` URL param)
 
 ---
@@ -17,7 +19,7 @@ You have two buttons. Red and blue. So does every other person on Earth.
 
 Red is the safe choice. Blue is an act of trust.
 
-The game records your **first click** as a real vote in a global counter. After that, every play runs only as a simulation that reveals one new question challenging your choice. Sixteen questions, eight personality archetypes, a world map of cooperation, six in-depth essays, and ten real-world scenarios — all tools to make you sit with the uncomfortable gap between **what you'd say you'd choose** and **what you actually do when no one is watching**.
+The game records your **first click** as a real vote in a global counter. After that, every play runs only as a simulation that reveals one new question challenging your choice. Sixteen questions, seven personality archetypes, a world map of cooperation, six in-depth essays, and ten real-world scenarios – all tools to make you sit with the uncomfortable gap between **what you'd say you'd choose** and **what you actually do when no one is watching**.
 
 This is not a game. This is the structure of climate cooperation, vaccinations, taxes, and every collective action problem in human history.
 
@@ -28,19 +30,20 @@ This is not a game. This is the structure of climate cooperation, vaccinations, 
 ### 🎮 Core gameplay
 - **Two-button moral dilemma** with persistent global vote counter
 - **One vote per device** (anonymous random UUID v4 in localStorage)
-- **16 unlockable questions** that challenge your choice — eight challenge red, eight challenge blue, revealed one per play
-- **Real-time global statistics** — total votes, red %, blue %
-- **Progress bar** showing distance to humanity passing the test, with dramatic visual feedback when blue exceeds 50%
+- **16 unlockable questions** that challenge your choice – eight challenge red, eight challenge blue, revealed one per play
+- **Real-time global statistics**: total votes, red %, blue %
+- **The world as 100 people**: the live result is a crowd of one hundred little people with a line at 50%, so you can see how much blue is missing
+- **The outcome of every round** is drawn the same way, with you marked in the crowd
 
 ### 🌍 Geography
 - **Live world map** colored by per-country cooperation rates (uses Cloudflare's `cf-ipcountry` header)
 - **Top 5 most cooperative / most self-interested** country rankings
-- Tooltips showing votes and blue % per country
+- Each country is a circle: colour shows which side leads, size shows how many people voted; hover or tap for details
 
 ### 👤 Personality typing
-- **8 moral archetypes** unlocked after 5 rounds (Calculator, Pragmatist, Hesitant, Believer, Martyr, Performer, Observer)
+- **7 moral archetypes** unlocked after 5 rounds (Calculator, Pragmatist, Hesitant, Believer, Martyr, Performer, Observer)
 - Each archetype includes name, tagline, provocative quote, 3-paragraph description
-- **Shareable image generation** — 1200×630 PNG with personality data, perfect for social media
+- **Shareable image generation**: 1200×630 PNG with personality data, perfect for social media
 - "Copy result" for direct text sharing
 - Polish version uses correct **instrumental case** ("Jestem Kalkulatorem")
 - French version uses correct masculine articles ("Je suis le Calculateur")
@@ -48,33 +51,33 @@ This is not a game. This is the structure of climate cooperation, vaccinations, 
 ### 📚 Six essays · "Deeper"
 Long-form content unlocked after completing all 16 questions and casting a vote (or via "skip the game" option after voting). Each ~3 min read with sources:
 
-1. **Kant vs Mill** — deontological vs utilitarian ethics
-2. **Schelling and the focal point** — game theory · why red feels "obvious"
-3. **Climate, vaccines, taxes** — your choice returns, every day
-4. **Why Switzerland works** — institutions over strong leaders
-5. **The Warsaw Uprising and calculation** — when blue is the only choice
-6. **When "the collective" kills** — Mao, Pol Pot, Stalin · the dark side of forced blue
+1. **Kant vs Mill**: deontological vs utilitarian ethics
+2. **Schelling and the focal point**: game theory · why red feels "obvious"
+3. **Climate, vaccines, taxes**: your choice returns, every day
+4. **Why Switzerland works**: institutions over strong leaders
+5. **The Warsaw Uprising and calculation**: when blue is the only choice
+6. **When "the collective" kills**: Mao, Pol Pot, Stalin · the dark side of forced blue
 
 Each essay deliberately uncomfortable for a different ideological side.
 
 ### 🎯 Ten real-world scenarios · "Choice Summary"
 Concrete coordination dilemmas with the same threshold structure as the core game, but in situations players can recognize. Each tracks how the world votes per scenario, with four context-dependent interpretations of your result (cooperate/defect × threshold met/missed):
 
-1. **The strike** — workplace · 60% threshold
-2. **The evacuation** — hurricane warning · 40% (early movers)
-3. **The shelter** — nuclear shelter · 30% (inverted: 30% must leave so the rest survive)
-4. **The boycott** — labor abuses · 25%
-5. **The whistleblower** — corporate fraud · 58%
-6. **The bone marrow registry** — public health · 30%
-7. **The shared fishery** — commons collapse · 70%
-8. **The blacklist** — sexual harassment claim · 50%
-9. **The climate strike** — emissions reduction · 50%
-10. **The uprising** — occupied city · 50%
+1. **The strike**: workplace · 60% threshold
+2. **The evacuation**: hurricane warning · 65%
+3. **The shelter**: nuclear shelter · 30% (inverted: 30% must leave so the rest survive)
+4. **The boycott**: labor abuses · 35%
+5. **The whistleblower**: corporate fraud · 58%
+6. **The bone marrow registry**: public health · 50%
+7. **The shared fishery**: commons collapse · 70%
+8. **The blacklist**: sexual harassment claim · 50%
+9. **The climate strike**: emissions reduction · 50%
+10. **The uprising**: occupied city · 50%
 
 After answering scenarios, the **Choice Summary** view shows:
 - Your cooperation pattern (X of Y answered)
-- Visual signature of all ten scenarios (colored dots — blue cooperate, red defect, dashed pending)
-- Statistical comparison: "you cooperated more than X% of players"
+- All ten scenarios as icons (blue: cooperated, red: defected, grey: not answered yet)
+- Your cooperation next to the world's, counted over the same situations
 - **Top 3 ranking** where you stood out for cooperation (chose cooperate while most defected)
 - **Top 3 ranking** where you stood out for self-interest (chose defect while most cooperated)
 - Available progressively from the first answer, not just at the end
@@ -87,8 +90,11 @@ Web Audio API (no external files):
 - Heavy tone when red wins
 - Toggle in top bar, persisted in localStorage, ON by default
 
-### 🌧️ Atmospheric details
-- **Animated histogram** of voter activity — dots fall continuously, biased toward current global blue/red ratio
+### 🎨 Look
+- **Dark and light theme** (one tile at the top; the choice is remembered)
+- Two big arcade buttons, own icons and map, system fonts: nothing is loaded from other sites
+- Works from 320 px phones to wide screens; the browser's Back button moves between screens
+- **Quick replay** right under the result and a **share button** (the phone's own share sheet, a copied link on a computer)
 - **Animated favicon** alternating red/blue every second
 - **Provocative threshold question** appearing every other game ("What % would you need before pressing blue?")
 
@@ -99,8 +105,8 @@ Three hidden discoveries, one-time only:
 - **3:33 AM local time** → Hidden question #18 about who you become when even your performance has gone quiet
 
 ### 🌐 Internationalisation
-- Full **English**, **Polish**, and **French** translations (each ~190 keys)
-- Browser language auto-detection with manual override
+- Full **English**, **Polish**, and **French** translations (each ~210 keys)
+- Browser language auto-detection; a manual choice is remembered
 - URL parameter support (`?lang=pl`, `?lang=fr`, `?lang=en`)
 - Localised share text, image generation, SEO meta tags
 - Sub-screens (questions, essays, scenarios, signature) re-render on language switch
@@ -108,7 +114,7 @@ Three hidden discoveries, one-time only:
 ### 🛡️ Privacy & security
 - **No analytics, no third-party trackers, no advertising**
 - Anonymous random UUID v4 in localStorage (one vote per device)
-- Cloudflare-detected country code only (no IP storage, no precise location)
+- Cloudflare-detected country code only, no precise location; the IP address is kept for about a minute, only in the rate limiter
 - Cookie banner on first visit, full privacy policy modal in footer
 - GDPR/RODO compliant
 - **Hardened Cloudflare Worker:**
@@ -135,11 +141,10 @@ Three hidden discoveries, one-time only:
 ## Architecture
 
 ### Frontend
-**Single-file static HTML** — no build step, no framework, no dependencies.
-- Vanilla JavaScript (~7000 lines)
-- CSS with design tokens, dark theme
-- SVG world map (simplified continental outlines + dot positions)
-- Canvas API for shareable images and animated histogram
+**Single-file static HTML**: no build step, no framework, no dependencies.
+- Vanilla JavaScript, CSS with design tokens (dark and light theme), system fonts
+- SVG drawings: buttons, crowd, icons, dotted world map with 199 countries
+- Canvas API for shareable images
 - Web Audio API for procedural sound
 
 Hosted on **Cloudflare Pages** with auto-deploy from GitHub.
@@ -165,15 +170,12 @@ KV keys:
 KV `cacheTtl: 60`. Country detection via `cf-ipcountry` header (Cloudflare-trusted, can't be spoofed by client).
 
 ### License
-**[PolyForm Noncommercial 1.0.0](LICENSE)** — free for any non-commercial use including academic, educational, and personal projects. Commercial use requires permission.
+**[PolyForm Noncommercial 1.0.0](LICENSE)**: free for any non-commercial use including academic, educational, and personal projects. Commercial use requires permission.
 
 ---
 
 ## Setup (for developers)
 
-See **[SETUP_GLOBAL_STATS.md](SETUP_GLOBAL_STATS.md)** for the full Cloudflare Worker + KV deployment guide.
-
-Short version:
 1. Fork the repo
 2. Connect to Cloudflare Pages (auto-deploys `index.html`, `_headers`, `.well-known/`)
 3. Create a Cloudflare Worker, paste `worker.js`, bind a KV namespace as `STATS`
@@ -184,17 +186,17 @@ Short version:
 
 ## Sources & inspiration
 
-- **Sally (1995)** — meta-analysis of cooperation rates in prisoner's dilemma experiments (~47% baseline)
-- **Darley & Latané (1968)** — bystander effect research
-- **Oliner & Oliner (1988)** — *The Altruistic Personality* (Holocaust rescuers)
-- **Fehr & Gächter (2000)** — punishment in cooperation games
-- **Schelling (1960)** — *The Strategy of Conflict* · focal points
-- **Kant (1785)** — *Groundwork of the Metaphysics of Morals*
-- **Mill (1863)** — *Utilitarianism*
-- **Hardin (1968)** — *The Tragedy of the Commons*
-- **Acemoglu & Robinson (2012)** — *Why Nations Fail*
-- **Dikötter** — *Mao's Great Famine*
-- **Hayek (1944)** — *The Road to Serfdom*
+- **Sally (1995)**: meta-analysis of cooperation rates in prisoner's dilemma experiments (~47% baseline)
+- **Darley & Latané (1968)**: bystander effect research
+- **Oliner & Oliner (1988)**: *The Altruistic Personality* (Holocaust rescuers)
+- **Fehr & Gächter (2000)**: punishment in cooperation games
+- **Schelling (1960)**: *The Strategy of Conflict* · focal points
+- **Kant (1785)**: *Groundwork of the Metaphysics of Morals*
+- **Mill (1863)**: *Utilitarianism*
+- **Hardin (1968)**: *The Tragedy of the Commons*
+- **Acemoglu & Robinson (2012)**: *Why Nations Fail*
+- **Dikötter**: *Mao's Great Famine*
+- **Hayek (1944)**: *The Road to Serfdom*
 
 ---
 
@@ -205,7 +207,7 @@ Short version:
 - [x] Choice Summary with statistical comparison and top 3 rankings
 - [x] Hardened security (CSP, HSTS preload, security.txt, rate limiting)
 - [ ] More languages (DE, ES, IT)
-- [ ] "Last chance" mechanic — allow re-vote once after all questions discovered
+- [ ] "Last chance" mechanic – allow re-vote once after all questions discovered
 - [ ] More essays (extended library)
 - [ ] Compare-with-friends mode (shareable comparison URLs)
 - [ ] Class/group rooms for educational use
@@ -232,7 +234,7 @@ Privacy questions or vote removal requests: open an issue.
 
 **Interaktywny dylemat moralny · Test tego, kim się stajesz, kiedy nikt nie patrzy.**
 
-🌐 Strona: [gamestheory.org](https://gamestheory.org)
+🌐 Strona: [twobuttons.gamestheory.org](https://twobuttons.gamestheory.org/?lang=pl)
 🌍 PL · EN · FR (auto-wykrywanie języka, zmiana ręczna, parametr `?lang=` w URL)
 
 ---
@@ -247,7 +249,7 @@ Masz dwa przyciski. Czerwony i niebieski. Tak samo każda inna osoba na Ziemi.
 
 Czerwony to bezpieczny wybór. Niebieski to akt zaufania.
 
-Gra zapisuje twój **pierwszy klik** jako prawdziwy głos w globalnym liczniku. Każda kolejna gra to już tylko symulacja, która odsłania jedno nowe pytanie podważające twój wybór. 16 pytań, 8 archetypów osobowości, mapa świata kooperacji, 6 esejów oraz 10 realnych scenariuszy — wszystko po to, żeby cię zmusić do siedzenia w niewygodnej luce między **tym, co byś powiedział, że wybierzesz** a **tym, jak naprawdę działasz, kiedy nikt nie patrzy**.
+Gra zapisuje twój **pierwszy klik** jako prawdziwy głos w globalnym liczniku. Każda kolejna gra to już tylko symulacja, która odsłania jedno nowe pytanie podważające twój wybór. 16 pytań, 7 archetypów osobowości, mapa świata kooperacji, 6 esejów oraz 10 realnych scenariuszy – wszystko po to, żeby cię zmusić do siedzenia w niewygodnej luce między **tym, co byś powiedział, że wybierzesz** a **tym, jak naprawdę działasz, kiedy nikt nie patrzy**.
 
 To nie jest gra. To dokładnie struktura kooperacji klimatycznej, szczepień, podatków i każdego problemu zbiorowego działania w historii ludzkości.
 
@@ -258,9 +260,10 @@ To nie jest gra. To dokładnie struktura kooperacji klimatycznej, szczepień, po
 ### 🎮 Rdzeń rozgrywki
 - **Dylemat dwóch przycisków** z trwałym globalnym licznikiem głosów
 - **Jeden głos na urządzenie** (anonimowy losowy UUID v4 w localStorage)
-- **16 odblokowywanych pytań** podważających wybór — osiem dla czerwonego, osiem dla niebieskiego
-- **Statystyki globalne na żywo** — łączna liczba głosów, % czerwonego, % niebieskiego
-- **Pasek postępu** pokazujący "dystans do uratowania ludzkości"
+- **16 odblokowywanych pytań** podważających wybór – osiem dla czerwonego, osiem dla niebieskiego
+- **Statystyki globalne na żywo**: łączna liczba głosów, % czerwonego, % niebieskiego
+- **Świat jako 100 ludzików**: wynik na żywo to tłum stu osób z linią na 50%, więc od razu widać, ile brakuje niebieskiemu
+- **Wynik każdej rundy** jest narysowany tak samo, a ty jesteś zaznaczony w tłumie
 
 ### 🌍 Geografia
 - **Mapa świata na żywo** kolorowana wg poziomu kooperacji w każdym kraju
@@ -268,42 +271,42 @@ To nie jest gra. To dokładnie struktura kooperacji klimatycznej, szczepień, po
 - Tooltipy z liczbą głosów i % niebieskiego
 
 ### 👤 Typ moralny
-- **8 archetypów** odblokowanych po 5 rundach (Kalkulator, Pragmatyk, Niezdecydowany, Wierzący, Męczennik, Aktor, Obserwator)
+- **7 archetypów** odblokowanych po 5 rundach (Kalkulator, Pragmatyk, Niezdecydowany, Wierzący, Męczennik, Aktor, Obserwator)
 - Każdy: nazwa, krótki opis, prowokacyjny cytat, 3-akapitowy opis
-- **Generowanie obrazka do udostępnienia** — 1200×630 PNG idealny do social media
+- **Generowanie obrazka do udostępnienia**: 1200×630 PNG idealny do social media
 - "Skopiuj wynik" do udostępnienia tekstem
 - Polska wersja używa poprawnego **narzędnika** ("Jestem Kalkulatorem")
 
 ### 📚 Sześć esejów · "Głębiej"
 Długie teksty odblokowane po odkryciu wszystkich 16 pytań i oddaniu głosu. Każdy ~3 minuty czytania, ze źródłami:
 
-1. **Kant kontra Mill** — etyka deontologiczna vs utylitarna
-2. **Schelling i punkt skupienia** — teoria gier
-3. **Klimat, szczepienia, podatki** — twój wybór wraca codziennie
-4. **Dlaczego Szwajcaria działa** — instytucje ponad silnymi przywódcami
-5. **Powstanie Warszawskie a kalkulacja** — kiedy niebieski to jedyny wybór
-6. **Gdy "kolektyw" zabija** — Mao, Pol Pot, Stalin
+1. **Kant kontra Mill**: etyka deontologiczna vs utylitarna
+2. **Schelling i punkt skupienia**: teoria gier
+3. **Klimat, szczepienia, podatki**: twój wybór wraca codziennie
+4. **Dlaczego Szwajcaria działa**: instytucje ponad silnymi przywódcami
+5. **Powstanie Warszawskie a kalkulacja**: kiedy niebieski to jedyny wybór
+6. **Gdy "kolektyw" zabija**: Mao, Pol Pot, Stalin
 
 Każdy esej celowo niewygodny dla innej strony ideologicznej.
 
 ### 🎯 Dziesięć scenariuszy · "Podsumowanie wyborów"
 Konkretne dylematy koordynacyjne o tej samej strukturze progowej co główna gra, ale w sytuacjach rozpoznawalnych. Każdy z czterema kontekstowymi interpretacjami wyniku:
 
-1. **Strajk** — praca · próg 60%
-2. **Ewakuacja** — ostrzeżenie przed huraganem · 40%
-3. **Schron** — schron przeciwatomowy · 30% (odwrócony: 30% musi wyjść, by reszta przeżyła)
-4. **Bojkot** — łamanie praw pracowniczych · 25%
-5. **Sygnalista** — oszustwo korporacyjne · 58%
-6. **Rejestr dawców szpiku** — zdrowie publiczne · 30%
-7. **Wspólne łowisko** — wyczerpanie zasobu · 70%
-8. **Czarna lista** — molestowanie · 50%
-9. **Strajk klimatyczny** — redukcja emisji · 50%
-10. **Powstanie** — okupowane miasto · 50%
+1. **Strajk**: praca · próg 60%
+2. **Ewakuacja**: ostrzeżenie przed huraganem · 65%
+3. **Schron**: schron przeciwatomowy · 30% (odwrócony: 30% musi wyjść, by reszta przeżyła)
+4. **Bojkot**: łamanie praw pracowniczych · 35%
+5. **Sygnalista**: oszustwo korporacyjne · 58%
+6. **Rejestr dawców szpiku**: zdrowie publiczne · 50%
+7. **Wspólne łowisko**: wyczerpanie zasobu · 70%
+8. **Czarna lista**: molestowanie · 50%
+9. **Strajk klimatyczny**: redukcja emisji · 50%
+10. **Powstanie**: okupowane miasto · 50%
 
 Po odpowiedzi widać **Podsumowanie wyborów**:
 - Wzorzec kooperacji (X z Y odpowiedzianych)
-- Wizualny "podpis" z 10 kropek (niebieski = kooperacja, czerwony = dezercja, przerywany = bez odpowiedzi)
-- Porównanie statystyczne: "kooperowałeś bardziej niż X% graczy"
+- Dziesięć ikon scenariuszy (niebieska: kooperacja, czerwona: egoizm, szara: bez odpowiedzi)
+- Twoja kooperacja obok kooperacji świata, liczona na tych samych sytuacjach
 - **Top 3** sytuacji gdzie wyróżniłeś się kooperacją
 - **Top 3** sytuacji gdzie wyróżniłeś się egoizmem
 - Dostępne progresywnie od pierwszej odpowiedzi
@@ -311,8 +314,11 @@ Po odpowiedzi widać **Podsumowanie wyborów**:
 ### 🎵 Dźwięk
 Web Audio API (bez plików zewnętrznych). Toggle w pasku górnym, domyślnie WŁĄCZONY.
 
-### 🌧️ Atmosfera
-- Animowany histogram głosów (kropki spadają zgodnie z aktualnym ratio)
+### 🎨 Wygląd
+- **Tryb ciemny i jasny** (jeden kafelek u góry, wybór jest zapamiętywany)
+- Dwa duże przyciski arcade, własne ikony i mapa, czcionki systemowe: nic nie jest pobierane z innych stron
+- Działa od telefonów 320 px po szerokie ekrany; przycisk „wstecz” przeglądarki przechodzi między ekranami
+- **Szybka kolejna runda** pod wynikiem i **przycisk udostępniania** (na telefonie systemowe okno, na komputerze skopiowany link)
 - Animowany favicon (czerwone/niebieskie naprzemiennie)
 - Pytanie progowe co drugą grę
 
@@ -322,15 +328,15 @@ Web Audio API (bez plików zewnętrznych). Toggle w pasku górnym, domyślnie W�
 - **3:33 lokalnie** → Pytanie #18 o nocną tożsamość
 
 ### 🌐 Internacjonalizacja
-- Pełne tłumaczenia **PL, EN, FR** (~190 kluczy każdy)
-- Auto-detekcja z możliwością zmiany
+- Pełne tłumaczenia **PL, EN, FR** (~210 kluczy każde)
+- Auto-detekcja; ręczny wybór jest zapamiętywany
 - `?lang=pl` / `?lang=en` / `?lang=fr` w URL
 - Podstrony (pytania, eseje, scenariusze) przerenderowują się na zmianę języka
 
 ### 🛡️ Prywatność i bezpieczeństwo
 - **Bez analityki, bez trackerów stron trzecich, bez reklam**
 - Anonimowy losowy UUID v4 w localStorage
-- Tylko kod kraju z Cloudflare (bez IP, bez lokalizacji)
+- Tylko kod kraju z Cloudflare, bez dokładnej lokalizacji; adres IP zostaje ok. minuty, wyłącznie w ograniczniku liczby żądań
 - Banner cookie + pełna polityka prywatności w stopce
 - Zgodność z RODO/GDPR
 - **Wzmocniony Worker:**
@@ -353,11 +359,10 @@ Przycisk `?` w pasku górnym otwiera 9-sekcyjny przewodnik. Zlokalizowany w PL/E
 ## Architektura
 
 ### Frontend
-**Pojedynczy plik HTML** — bez build stepu, frameworków, bez zależności.
-- Vanilla JavaScript (~7000 linii)
-- CSS z design tokenami, ciemny motyw
-- SVG mapa świata
-- Canvas API dla obrazków i histogramu
+**Pojedynczy plik HTML**: bez build stepu, frameworków, bez zależności.
+- Vanilla JavaScript, CSS z design tokenami (tryb ciemny i jasny), czcionki systemowe
+- Rysunki SVG: przyciski, tłum, ikony, mapa świata z kropek (199 krajów)
+- Canvas API dla obrazków do udostępniania
 - Web Audio API dla dźwięku
 
 Hostowane na **Cloudflare Pages** z auto-deploy z GitHub.
@@ -381,15 +386,12 @@ Klucze KV:
 - `rl:vote:{ip}` / `rl:stats:{ip}` → liczniki rate limit
 
 ### Licencja
-**[PolyForm Noncommercial 1.0.0](LICENSE)** — bezpłatne dla każdego niekomercyjnego użycia.
+**[PolyForm Noncommercial 1.0.0](LICENSE)**: bezpłatne dla każdego niekomercyjnego użycia.
 
 ---
 
 ## Setup (dla developerów)
 
-Pełny przewodnik wdrożenia: **[SETUP_GLOBAL_STATS.md](SETUP_GLOBAL_STATS.md)**.
-
-W skrócie:
 1. Sforkuj repo
 2. Połącz z Cloudflare Pages (auto-deploy)
 3. Stwórz Cloudflare Worker, wklej `worker.js`, podepnij namespace KV jako `STATS`
@@ -411,7 +413,7 @@ Wszystkie te same publikacje co w sekcji EN powyżej.
 - [x] Podsumowanie wyborów z porównaniem statystycznym i Top 3 rankingami
 - [x] Wzmocnione bezpieczeństwo (CSP, HSTS preload, security.txt, rate limiting)
 - [ ] Więcej języków (DE, ES, IT)
-- [ ] "Ostatnia szansa" — re-vote po odkryciu wszystkich pytań
+- [ ] "Ostatnia szansa" – re-vote po odkryciu wszystkich pytań
 - [ ] Więcej esejów
 - [ ] Compare-with-friends mode
 - [ ] Pokoje klasowe/grupowe
@@ -436,7 +438,7 @@ Projekt osobisty. Issue, sugestie i tłumaczenia mile widziane przez issues na G
 
 **Un dilemme moral interactif · Un test de qui tu deviens quand personne ne regarde.**
 
-🌐 Site : [gamestheory.org](https://gamestheory.org)
+🌐 Site : [twobuttons.gamestheory.org](https://twobuttons.gamestheory.org/?lang=fr)
 🌍 FR · EN · PL (détection automatique, override manuel, paramètre URL `?lang=`)
 
 ---
@@ -451,7 +453,7 @@ Tu as deux boutons. Rouge et bleu. Comme chaque autre personne sur Terre.
 
 Rouge est le choix sûr. Bleu est un acte de confiance.
 
-Le jeu enregistre ton **premier clic** comme un vrai vote dans un compteur global. Chaque partie suivante n'est qu'une simulation qui révèle une nouvelle question. 16 questions, 8 archétypes, une carte mondiale de coopération, 6 essais et 10 scénarios réels — tous des outils pour te faire t'asseoir avec l'écart inconfortable entre **ce que tu dirais que tu choisirais** et **ce que tu fais réellement quand personne ne regarde**.
+Le jeu enregistre ton **premier clic** comme un vrai vote dans un compteur global. Chaque partie suivante n'est qu'une simulation qui révèle une nouvelle question. 16 questions, 7 archétypes, une carte mondiale de coopération, 6 essais et 10 scénarios réels – tous des outils pour te faire t'asseoir avec l'écart inconfortable entre **ce que tu dirais que tu choisirais** et **ce que tu fais réellement quand personne ne regarde**.
 
 Ce n'est pas un jeu. C'est la structure de la coopération climatique, des vaccinations, des impôts, et de chaque problème d'action collective.
 
@@ -466,7 +468,7 @@ Mécanique standard avec compteur global persistant, un vote par appareil (UUID 
 Carte mondiale colorée selon les taux de coopération par pays, classements Top 5 des plus coopératifs / les plus égoïstes.
 
 ### 👤 Type moral
-Huit archétypes débloqués après 5 rounds, image partageable 1200×630 PNG, version française avec articles corrects ("Je suis le Calculateur").
+Sept archétypes débloqués après 5 rounds, image partageable 1200×630 PNG, version française avec articles corrects ("Je suis le Calculateur").
 
 ### 📚 Six essais · « Plus en profondeur »
 1. **Kant contre Mill**
@@ -479,21 +481,21 @@ Huit archétypes débloqués après 5 rounds, image partageable 1200×630 PNG, v
 ### 🎯 Dix scénarios · « Résumé de tes choix »
 Dilemmes de coordination concrets avec la même structure de seuil que le jeu principal :
 
-1. **La grève** — travail · seuil 60%
-2. **L'évacuation** — alerte ouragan · 40%
-3. **L'abri** — abri antinucléaire · 30% (inversé)
-4. **Le boycott** — abus du travail · 25%
-5. **Le lanceur d'alerte** — fraude corporative · 58%
-6. **Le registre de moelle osseuse** — santé publique · 30%
-7. **La pêcherie commune** — surexploitation · 70%
-8. **La liste noire** — harcèlement · 50%
-9. **La grève climatique** — réduction d'émissions · 50%
-10. **L'insurrection** — ville occupée · 50%
+1. **La grève**: travail · seuil 60%
+2. **L'évacuation**: alerte ouragan · 65%
+3. **L'abri**: abri antinucléaire · 30% (inversé)
+4. **Le boycott**: abus du travail · 35%
+5. **Le lanceur d'alerte**: fraude corporative · 58%
+6. **Le registre de moelle osseuse**: santé publique · 50%
+7. **La pêcherie commune**: surexploitation · 70%
+8. **La liste noire**: harcèlement · 50%
+9. **La grève climatique**: réduction d'émissions · 50%
+10. **L'insurrection**: ville occupée · 50%
 
 Le **Résumé de tes choix** montre :
 - Schéma de coopération (X sur Y répondus)
-- Signature visuelle de 10 points
-- Comparaison : « tu as coopéré plus que X% des joueurs »
+- Les dix scénarios en icônes (bleu : coopération, rouge : égoïsme, gris : sans réponse)
+- Ta coopération à côté de celle du monde, dans les mêmes situations
 - **Top 3** où tu t'es démarqué par la coopération
 - **Top 3** où tu t'es démarqué par l'égoïsme
 - Disponible progressivement depuis la première réponse
@@ -501,8 +503,8 @@ Le **Résumé de tes choix** montre :
 ### 🎵 Son
 Web Audio API. Toggle dans la barre du haut, ACTIVÉ par défaut.
 
-### 🌧️ Détails atmosphériques
-Histogramme animé, favicon alternant, question de seuil provocatrice.
+### 🎨 Apparence
+Thème sombre et clair, deux grands boutons d'arcade, le monde en 100 petits personnages avec la ligne des 50%, icônes et carte maison, polices du système (rien n'est chargé depuis d'autres sites), favicon alternant, question de seuil provocatrice.
 
 ### 🥚 Easter eggs
 - **10× rouge à la suite**
@@ -510,12 +512,12 @@ Histogramme animé, favicon alternant, question de seuil provocatrice.
 - **3:33 heure locale** → Question cachée #18
 
 ### 🌐 Internationalisation
-Trois langues complètes (EN, PL, FR), ~190 clés chacune. Auto-détection, `?lang=`, sub-écrans se re-rendent au changement.
+Trois langues complètes (EN, PL, FR), ~210 clés chacune. Auto-détection, `?lang=`, sub-écrans se re-rendent au changement.
 
 ### 🛡️ Confidentialité et sécurité
 - **Pas d'analytics, pas de trackers tiers, pas de publicité**
 - UUID v4 anonyme en localStorage
-- Code pays Cloudflare uniquement (pas d'IP)
+- Code pays Cloudflare uniquement ; l'adresse IP est gardée environ une minute, seulement dans le limiteur de requêtes
 - RGPD/GDPR conforme
 - **Worker durci** : CORS restreint, validation Origin/Referer/UUID, rate limiting via KV
 - **En-têtes HTTP durcis** : CSP, HSTS preload (2 ans), X-Frame-Options DENY, COOP, Permissions-Policy
@@ -529,7 +531,7 @@ Bouton `?` ouvre un guide en 9 sections. Localisé EN/PL/FR.
 ## Architecture
 
 ### Frontend
-Fichier HTML statique unique, vanilla JS (~7000 lignes), CSS avec design tokens, SVG, Canvas API, Web Audio API. Hébergé sur Cloudflare Pages.
+Fichier HTML statique unique, vanilla JS, CSS avec design tokens (thème sombre et clair), polices du système, SVG, Canvas API, Web Audio API. Hébergé sur Cloudflare Pages.
 
 ### Backend
 Cloudflare Worker + KV (`STATS`). Endpoints :
@@ -548,7 +550,7 @@ POST /api/scenario/:id/vote
 
 ## Setup (pour développeurs)
 
-Voir **[SETUP_GLOBAL_STATS.md](SETUP_GLOBAL_STATS.md)**.
+Les étapes sont décrites dans la section EN ci-dessus.
 
 ---
 

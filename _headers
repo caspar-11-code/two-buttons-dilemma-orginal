@@ -2,7 +2,7 @@
 # Docs: https://developers.cloudflare.com/pages/configuration/headers/
 
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://gamestheory.org https://*.cloudflare.com; script-src-elem 'self' 'unsafe-inline' https://gamestheory.org https://*.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://two-buttons-stats.hkacper111.workers.dev https://gamestheory.org https://*.cloudflare.com; img-src 'self' data: blob: https://*.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://gamestheory.org https://*.cloudflare.com; script-src-elem 'self' 'unsafe-inline' https://gamestheory.org https://*.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://two-buttons-stats.hkacper111.workers.dev https://gamestheory.org https://*.cloudflare.com; img-src 'self' data: blob: https://*.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self';
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
