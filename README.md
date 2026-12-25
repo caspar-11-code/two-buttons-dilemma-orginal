@@ -123,7 +123,9 @@ Three hidden discoveries, one-time only:
   - Restricted CORS (only gamestheory.org)
   - Origin/Referer validation on POST
   - Strict UUID v4 regex validation
-  - KV-backed rate limiting (5 vote/min/IP, 60 stats/min/IP)
+  - Rate limiting in memory, per minute and address: 5 votes, 20 scenario votes, 600 reads; no address is ever stored
+  - One vote per ID, also when it is sent twice at once; the body of a vote has at most 1 KB
+  - Reading the results never writes anything, so page views cannot use up the daily write limit
   - Country code validation (ISO 3166-1 alpha-2)
 - **Hardened response headers** (`_headers` file):
   - Content Security Policy: scripts from the site's own files only, no inline code
@@ -155,7 +157,7 @@ Three hidden discoveries, one-time only:
 Hosted on **Cloudflare Pages** with auto-deploy from GitHub.
 
 ### Backend
-**Cloudflare Worker** + KV namespace (`STATS`):
+**Cloudflare Worker** (`worker.js`) + KV namespace (`STATS`), optionally with a D1 database (`DB`):
 
 ```
 GET  /api/stats                     → { red, blue, total, countries }
@@ -170,9 +172,12 @@ KV keys:
 - `voter:{uuid}` → `"red"` | `"blue"`
 - `scenario:{id}` → `{ cooperate, defect, total }`
 - `scenario_voter:{id}:{uuid}` → `"cooperate"` | `"defect"`
-- `rl:vote:{ip}` / `rl:stats:{ip}` → rate-limit counters
 
-KV `cacheTtl: 60`. Country detection via `cf-ipcountry` header (Cloudflare-trusted, can't be spoofed by client).
+Country detection via `cf-ipcountry` header (Cloudflare-trusted, can't be spoofed by client).
+
+**KV or D1?** KV alone is enough for a small game. It has no transactions and takes 1,000 writes a day on the free plan (three per vote), so two votes in the same second in two places of the world can overwrite each other. With a D1 database bound as `DB` every vote is one transaction and the free plan takes about 50,000 votes a day. The first request creates the tables and moves the totals over from KV; KV then stays bound, because it knows who has already voted. Do not remove the `DB` binding later: the votes cast in the meantime are only there.
+
+Tests on simulated storage, without packages and without touching the real counter: `node --test test/worker.test.mjs` (Node 22.13+).
 
 ### License
 **[PolyForm Noncommercial 1.0.0](LICENSE)**: free for any non-commercial use including academic, educational, and personal projects. Commercial use requires permission.
@@ -183,7 +188,7 @@ KV `cacheTtl: 60`. Country detection via `cf-ipcountry` header (Cloudflare-trust
 
 1. Fork the repo
 2. Connect to Cloudflare Pages (auto-deploys the whole folder with `_headers` and `.well-known/`)
-3. Create a Cloudflare Worker, paste `worker.js`, bind a KV namespace as `STATS`
+3. Create a Cloudflare Worker, paste `worker.js`, bind a KV namespace as `STATS` and, if you like, a D1 database as `DB` (Worker → Bindings → Add binding)
 4. Update `API_BASE` in `app.js`, `connect-src` in `_headers` and `ALLOWED_ORIGINS` in `worker.js` to your domain
 5. Optionally seed initial stats in KV (`global` key with `{"red":N,"blue":M,"total":N+M}`)
 
@@ -350,7 +355,9 @@ Web Audio API (bez plików zewnętrznych). Toggle w pasku górnym, domyślnie W�
   - Ograniczone CORS (tylko gamestheory.org)
   - Walidacja Origin/Referer na POST
   - Walidacja UUID v4 (regex)
-  - Rate limiting przez KV (5 głosów/min/IP, 60 statystyk/min/IP)
+  - Limit żądań w pamięci, na minutę i adres: 5 głosów, 20 odpowiedzi w scenariuszach, 600 odczytów; adres nigdzie nie jest zapisywany
+  - Jeden głos na identyfikator, także gdy przyjdzie dwa razy naraz; treść głosu ma najwyżej 1 KB
+  - Odczyt wyników niczego nie zapisuje, więc odwiedziny nie zużywają dziennego limitu zapisów
   - Walidacja kodu kraju (ISO 3166-1 alpha-2)
 - **Wzmocnione nagłówki HTTP:**
   - CSP (skrypty tylko z własnych plików strony, bez kodu w HTML), HSTS (2 lata), X-Frame-Options DENY
@@ -377,7 +384,7 @@ Przycisk `?` w pasku górnym otwiera 9-sekcyjny przewodnik. Zlokalizowany w PL/E
 Hostowane na **Cloudflare Pages** z auto-deploy z GitHub.
 
 ### Backend
-**Cloudflare Worker** + KV namespace (`STATS`):
+**Cloudflare Worker** (`worker.js`) + KV namespace (`STATS`), opcjonalnie z bazą D1 (`DB`):
 
 ```
 GET  /api/stats                     → { red, blue, total, countries }
@@ -392,7 +399,10 @@ Klucze KV:
 - `voter:{uuid}` → `"red"` | `"blue"`
 - `scenario:{id}` → `{ cooperate, defect, total }`
 - `scenario_voter:{id}:{uuid}` → `"cooperate"` | `"defect"`
-- `rl:vote:{ip}` / `rl:stats:{ip}` → liczniki rate limit
+
+**KV czy D1?** Samo KV wystarcza małej grze. Nie ma transakcji i przyjmuje na darmowym planie 1000 zapisów dziennie (trzy na głos), więc dwa głosy w tej samej sekundzie w dwóch miejscach świata mogą się nadpisać. Z bazą D1 podpiętą jako `DB` każdy głos to jedna transakcja, a darmowy plan przyjmuje około 50 000 głosów dziennie. Pierwsze żądanie zakłada tabele i przenosi sumy z KV; KV zostaje podpięte, bo wie, kto już głosował. Nie odpinaj potem `DB`: głosy oddane w międzyczasie są tylko tam.
+
+Testy na podstawionej pamięci, bez pakietów i bez dotykania prawdziwego licznika: `node --test test/worker.test.mjs` (Node 22.13+).
 
 ### Licencja
 **[PolyForm Noncommercial 1.0.0](LICENSE)**: bezpłatne dla każdego niekomercyjnego użycia.
@@ -403,7 +413,7 @@ Klucze KV:
 
 1. Sforkuj repo
 2. Połącz z Cloudflare Pages (auto-deploy)
-3. Stwórz Cloudflare Worker, wklej `worker.js`, podepnij namespace KV jako `STATS`
+3. Stwórz Cloudflare Worker, wklej `worker.js`, podepnij namespace KV jako `STATS`, a jeśli chcesz, także bazę D1 jako `DB` (Worker → Bindings → Add binding)
 4. Zaktualizuj `API_BASE` w `app.js`, `connect-src` w `_headers` i `ALLOWED_ORIGINS` w `worker.js`
 5. Opcjonalnie zasil początkowe statystyki w KV
 
@@ -528,7 +538,7 @@ Trois langues complètes (EN, PL, FR), ~210 clés chacune. Auto-détection, `?la
 - UUID v4 anonyme en localStorage
 - Code pays Cloudflare uniquement ; l'adresse IP est gardée environ une minute, seulement dans le limiteur de requêtes
 - RGPD/GDPR conforme
-- **Worker durci** : CORS restreint, validation Origin/Referer/UUID, rate limiting via KV
+- **Worker durci** : CORS restreint, validation Origin/Referer/UUID, limite de requêtes en mémoire (aucune adresse IP enregistrée), un seul vote par identifiant
 - **En-têtes HTTP durcis** : CSP (scripts du site uniquement, aucun code dans le HTML), HSTS (2 ans), X-Frame-Options DENY, COOP, Permissions-Policy
 - **`.well-known/security.txt`** (RFC 9116)
 
@@ -543,7 +553,7 @@ Bouton `?` ouvre un guide en 9 sections. Localisé EN/PL/FR.
 Fichiers statiques (`index.html`, `app.js`, `theme.js`), vanilla JS, CSS avec design tokens (thème sombre et clair), polices du système, SVG, Canvas API, Web Audio API. Hébergé sur Cloudflare Pages.
 
 ### Backend
-Cloudflare Worker + KV (`STATS`). Endpoints :
+Cloudflare Worker (`worker.js`) + KV (`STATS`), avec en option une base D1 (`DB`) : chaque vote devient alors une transaction. Tests : `node --test test/worker.test.mjs`. Endpoints :
 
 ```
 GET  /api/stats
