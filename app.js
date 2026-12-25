@@ -1,3 +1,7 @@
+/*!
+Required Notice: Copyright 2026 Kacper (KWH), https://twobuttons.gamestheory.org/
+License: PolyForm Noncommercial 1.0.0, https://github.com/caspar-11-code/two-buttons-dilemma-orginal/blob/main/LICENSE
+*/
 // Two Buttons: every text (EN, PL, FR), the game, the map, the essays and the scenarios.
 
 const T = {
@@ -2713,7 +2717,7 @@ function renderIntro() {
   byId('brand').innerHTML = `${first} <em>${rest.join(' ')}</em>`;
   setText('brand-tag', txt.tagline);
   byId('brand').closest('button').setAttribute('aria-label', `${name}: ${txt.tagline}`); // on a phone only the mark is visible
-  setText('footer-brand', `${name} · ${sign}`);
+  setText('footer-brand', `© 2026 ${sign} · ${name}`);
   setText('hero-eyebrow', txt.eyebrow);
   byId('hero-title').innerHTML = txt.title;
   setText('hero-sub', txt.sub);

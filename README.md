@@ -180,7 +180,7 @@ Country detection via `cf-ipcountry` header (Cloudflare-trusted, can't be spoofe
 Tests on simulated storage, without packages and without touching the real counter: `node --test test/worker.test.mjs` (Node 22.13+).
 
 ### License
-**[PolyForm Noncommercial 1.0.0](LICENSE)**: free for any non-commercial use including academic, educational, and personal projects. Commercial use requires permission.
+Made by Kacper (KWH), copyright 2026. **[PolyForm Noncommercial 1.0.0](LICENSE)**: free for any non-commercial use including academic, educational, and personal projects. Every copy you pass on has to come with the license and with the `Required Notice` line that says who made it. Commercial use needs a license from the author: [write to me](https://gamestheory.org/meczydupek/en/#contact) or open an issue here.
 
 ---
 
@@ -405,7 +405,7 @@ Klucze KV:
 Testy na podstawionej pamięci, bez pakietów i bez dotykania prawdziwego licznika: `node --test test/worker.test.mjs` (Node 22.13+).
 
 ### Licencja
-**[PolyForm Noncommercial 1.0.0](LICENSE)**: bezpłatne dla każdego niekomercyjnego użycia.
+Autor: Kacper (KWH), 2026. **[PolyForm Noncommercial 1.0.0](LICENSE)**: bezpłatne dla każdego niekomercyjnego użycia. Do każdej przekazanej kopii trzeba dołączyć licencję i wiersz `Required Notice`, z którego wynika, kto to zrobił. Użycie komercyjne wymaga licencji od autora: [napisz do mnie](https://gamestheory.org/meczydupek/#contact) albo załóż zgłoszenie (issue).
 
 ---
 
@@ -563,7 +563,7 @@ POST /api/scenario/:id/vote
 ```
 
 ### Licence
-**[PolyForm Noncommercial 1.0.0](LICENSE)**.
+Auteur : Kacper (KWH), 2026. **[PolyForm Noncommercial 1.0.0](LICENSE)** : gratuit pour tout usage non commercial. Chaque copie que tu transmets doit inclure la licence et la ligne `Required Notice`, qui dit qui est l'auteur. L'usage commercial demande une licence de l'auteur : [écris-moi](https://gamestheory.org/meczydupek/en/#contact) ou ouvre une issue.
 
 ---
 
