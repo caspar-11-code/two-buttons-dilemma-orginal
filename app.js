@@ -2712,6 +2712,7 @@ function renderIntro() {
   const [first, ...rest] = name.split(' ');
   byId('brand').innerHTML = `${first} <em>${rest.join(' ')}</em>`;
   setText('brand-tag', txt.tagline);
+  byId('brand').closest('button').setAttribute('aria-label', `${name}: ${txt.tagline}`); // on a phone only the mark is visible
   setText('footer-brand', `${name} · ${sign}`);
   setText('hero-eyebrow', txt.eyebrow);
   byId('hero-title').innerHTML = txt.title;
@@ -3258,16 +3259,20 @@ const easterFoundKeys = {
   night: 'gamestheory_easter_night'
 };
 
+const easterSeen = new Set(); // remembers them also when the browser blocks saving
 function hasEasterBeenFound(key) {
+  if (easterSeen.has(key)) return true;
   try { return localStorage.getItem(easterFoundKeys[key]) === '1'; }
   catch(e) { return false; }
 }
 
 function markEasterFound(key) {
+  easterSeen.add(key);
   try { localStorage.setItem(easterFoundKeys[key], '1'); } catch(e) {}
 }
 
 function showEaster(kind) {
+  if (hasEasterBeenFound(kind)) return; // very quick clicks can ask for the same window twice
   const txt = t();
   let title, body;
   if (kind === 'streak') {
@@ -3579,7 +3584,7 @@ function showEssay(essayId) {
       <p class="eyebrow">${essay.eyebrow}</p>
       <h1 style="margin-top:8px">${essay.title}</h1>
       <p class="sheet__sub">${essay.readTime} ${txt.essaysReadTime}</p>
-      <div class="prose">${essay.content}</div>
+      <div class="prose">${essay.content.replace(/<(\/?)h3>/g, '<$1h2>')}</div>
       ${essay.sources && essay.sources.length ? `
       <aside class="sources"><h2>${txt.essaysSourcesLabel}</h2>
         <ul>${essay.sources.map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener">${s.name}</a></li>`).join('')}</ul>
