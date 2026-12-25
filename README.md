@@ -175,7 +175,7 @@ KV keys:
 
 Country detection via `cf-ipcountry` header (Cloudflare-trusted, can't be spoofed by client).
 
-**KV or D1?** KV alone is enough for a small game. It has no transactions and takes 1,000 writes a day on the free plan (three per vote), so two votes in the same second in two places of the world can overwrite each other. With a D1 database bound as `DB` every vote is one transaction and the free plan takes about 50,000 votes a day. The first request creates the tables and moves the totals over from KV; KV then stays bound, because it knows who has already voted. Do not remove the `DB` binding later: the votes cast in the meantime are only there.
+**KV or D1?** KV alone is enough for a small game. It has no transactions and takes 1,000 writes a day on the free plan (three per vote), so two votes in the same second in two places of the world can overwrite each other. With a D1 database bound as `DB` every vote is one transaction and the free plan takes about 50,000 votes a day. The first request creates the tables and moves the totals over from KV; KV then stays bound, because it knows who has already voted. Do not remove the `DB` binding later: the votes cast in the meantime are only there. The live site has used D1 since 25 December 2026, with the database kept in the European Union.
 
 Tests on simulated storage, without packages and without touching the real counter: `node --test test/worker.test.mjs` (Node 22.13+).
 
@@ -400,7 +400,7 @@ Klucze KV:
 - `scenario:{id}` → `{ cooperate, defect, total }`
 - `scenario_voter:{id}:{uuid}` → `"cooperate"` | `"defect"`
 
-**KV czy D1?** Samo KV wystarcza małej grze. Nie ma transakcji i przyjmuje na darmowym planie 1000 zapisów dziennie (trzy na głos), więc dwa głosy w tej samej sekundzie w dwóch miejscach świata mogą się nadpisać. Z bazą D1 podpiętą jako `DB` każdy głos to jedna transakcja, a darmowy plan przyjmuje około 50 000 głosów dziennie. Pierwsze żądanie zakłada tabele i przenosi sumy z KV; KV zostaje podpięte, bo wie, kto już głosował. Nie odpinaj potem `DB`: głosy oddane w międzyczasie są tylko tam.
+**KV czy D1?** Samo KV wystarcza małej grze. Nie ma transakcji i przyjmuje na darmowym planie 1000 zapisów dziennie (trzy na głos), więc dwa głosy w tej samej sekundzie w dwóch miejscach świata mogą się nadpisać. Z bazą D1 podpiętą jako `DB` każdy głos to jedna transakcja, a darmowy plan przyjmuje około 50 000 głosów dziennie. Pierwsze żądanie zakłada tabele i przenosi sumy z KV; KV zostaje podpięte, bo wie, kto już głosował. Nie odpinaj potem `DB`: głosy oddane w międzyczasie są tylko tam. Strona działa na D1 od 25 grudnia 2026, z bazą na terenie Unii Europejskiej.
 
 Testy na podstawionej pamięci, bez pakietów i bez dotykania prawdziwego licznika: `node --test test/worker.test.mjs` (Node 22.13+).
 
@@ -553,7 +553,7 @@ Bouton `?` ouvre un guide en 9 sections. Localisé EN/PL/FR.
 Fichiers statiques (`index.html`, `app.js`, `theme.js`), vanilla JS, CSS avec design tokens (thème sombre et clair), polices du système, SVG, Canvas API, Web Audio API. Hébergé sur Cloudflare (Worker avec fichiers statiques, réglages dans `wrangler.jsonc`).
 
 ### Backend
-Cloudflare Worker (`worker.js`) + KV (`STATS`), avec en option une base D1 (`DB`) : chaque vote devient alors une transaction. Tests : `node --test test/worker.test.mjs`. Endpoints :
+Cloudflare Worker (`worker.js`) + KV (`STATS`), avec en option une base D1 (`DB`) : chaque vote devient alors une transaction. Le site l'utilise depuis le 25 décembre 2026. Tests : `node --test test/worker.test.mjs`. Endpoints :
 
 ```
 GET  /api/stats
