@@ -2069,6 +2069,19 @@ const T = {
   }
 };
 
+// Typography: in Polish one-letter words (a, i, o, u, w, z) never stay alone at the end of a line,
+// in French ? ! : ; and the quotation marks keep their word.
+const glue = {
+  pl: (x) => { const once = (y) => y.replace(/(^|[\s(„])([aiouwz]) (?=\S|$)/gi, '$1$2\u00a0'); return once(once(x)); },
+  fr: (x) => x.replace(/ (?=[?!:;»])/g, '\u00a0').replace(/« /g, '«\u00a0'),
+};
+const noBreak = (x, lang) => typeof x === 'string' ? x.replace(/<[^>]*>|[^<]+/g, (m) => (m[0] === '<' ? m : glue[lang](m)))
+  : typeof x === 'function' ? (...a) => noBreak(x(...a), lang)
+  : Array.isArray(x) ? x.map((y) => noBreak(y, lang))
+  : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, noBreak(v, lang)])) : x;
+for (const lang of ['pl', 'fr']) T[lang] = noBreak(T[lang], lang);
+const softSpaces = (x) => x.replace(/\u00a0/g, ' '); // for texts that leave the page
+
 let currentLang = 'en';
 const LOCALES = { en: 'en-US', pl: 'pl-PL', fr: 'fr-FR' };
 function t() { return T[currentLang]; }
@@ -2829,7 +2842,7 @@ async function shareDilemma(btn) {
   const txt = t();
   const url = 'https://twobuttons.gamestheory.org/' + (currentLang === 'en' ? '' : '?lang=' + currentLang);
   if (navigator.share && matchMedia('(pointer: coarse)').matches) {
-    try { await navigator.share({ title: txt.pageTitle, text: txt.shareText, url }); } catch (e) { /* closed by the player */ }
+    try { await navigator.share({ title: softSpaces(txt.pageTitle), text: softSpaces(txt.shareText), url }); } catch (e) { /* closed by the player */ }
     return;
   }
   copyText(`${txt.shareText} ${url}`, btn);
@@ -2837,11 +2850,11 @@ async function shareDilemma(btn) {
 async function copyText(text, btn) {
   const label = btn.querySelector('span') || btn, before = label.textContent;
   try {
-    await navigator.clipboard.writeText(text);
+    await navigator.clipboard.writeText(softSpaces(text));
     label.textContent = t().personalityCopied;
     setTimeout(() => { label.textContent = before; }, 2000);
   } catch (e) {
-    window.prompt(t().shareButton, text); // no access to the clipboard: let the player copy it by hand
+    window.prompt(t().shareButton, softSpaces(text)); // no access to the clipboard: let the player copy it by hand
   }
 }
 
