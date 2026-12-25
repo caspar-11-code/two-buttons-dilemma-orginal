@@ -1,0 +1,13 @@
+{
+  // Read by Cloudflare when it builds this repository: the settings it used to generate by itself, plus the 404 page.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "two-buttons-dilemma-orginal",
+  "compatibility_date": "2026-12-17",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}

@@ -154,7 +154,7 @@ Three hidden discoveries, one-time only:
 - Canvas API for shareable images
 - Web Audio API for procedural sound
 
-Hosted on **Cloudflare Pages** with auto-deploy from GitHub.
+Hosted on **Cloudflare** (a Worker with static files, settings in `wrangler.jsonc`) with auto-deploy from GitHub.
 
 ### Backend
 **Cloudflare Worker** (`worker.js`) + KV namespace (`STATS`), optionally with a D1 database (`DB`):
@@ -187,7 +187,7 @@ Tests on simulated storage, without packages and without touching the real count
 ## Setup (for developers)
 
 1. Fork the repo
-2. Connect to Cloudflare Pages (auto-deploys the whole folder with `_headers` and `.well-known/`)
+2. Put the name of your own project in `wrangler.jsonc` and connect the repo in Cloudflare (Workers & Pages → Create → import a repository): it publishes the whole folder with `_headers`, `404.html` and `.well-known/`
 3. Create a Cloudflare Worker, paste `worker.js`, bind a KV namespace as `STATS` and, if you like, a D1 database as `DB` (Worker → Bindings → Add binding)
 4. Update `API_BASE` in `app.js`, `connect-src` in `_headers` and `ALLOWED_ORIGINS` in `worker.js` to your domain
 5. Optionally seed initial stats in KV (`global` key with `{"red":N,"blue":M,"total":N+M}`)
@@ -381,7 +381,7 @@ Przycisk `?` w pasku górnym otwiera 9-sekcyjny przewodnik. Zlokalizowany w PL/E
 - Canvas API dla obrazków do udostępniania
 - Web Audio API dla dźwięku
 
-Hostowane na **Cloudflare Pages** z auto-deploy z GitHub.
+Hostowane na **Cloudflare** (Worker z plikami statycznymi, ustawienia w `wrangler.jsonc`) z auto-deploy z GitHub.
 
 ### Backend
 **Cloudflare Worker** (`worker.js`) + KV namespace (`STATS`), opcjonalnie z bazą D1 (`DB`):
@@ -412,7 +412,7 @@ Testy na podstawionej pamięci, bez pakietów i bez dotykania prawdziwego liczni
 ## Setup (dla developerów)
 
 1. Sforkuj repo
-2. Połącz z Cloudflare Pages (auto-deploy)
+2. Wpisz nazwę swojego projektu w `wrangler.jsonc` i połącz repo w Cloudflare (Workers & Pages → Create → import repozytorium)
 3. Stwórz Cloudflare Worker, wklej `worker.js`, podepnij namespace KV jako `STATS`, a jeśli chcesz, także bazę D1 jako `DB` (Worker → Bindings → Add binding)
 4. Zaktualizuj `API_BASE` w `app.js`, `connect-src` w `_headers` i `ALLOWED_ORIGINS` w `worker.js`
 5. Opcjonalnie zasil początkowe statystyki w KV
@@ -550,7 +550,7 @@ Bouton `?` ouvre un guide en 9 sections. Localisé EN/PL/FR.
 ## Architecture
 
 ### Frontend
-Fichiers statiques (`index.html`, `app.js`, `theme.js`), vanilla JS, CSS avec design tokens (thème sombre et clair), polices du système, SVG, Canvas API, Web Audio API. Hébergé sur Cloudflare Pages.
+Fichiers statiques (`index.html`, `app.js`, `theme.js`), vanilla JS, CSS avec design tokens (thème sombre et clair), polices du système, SVG, Canvas API, Web Audio API. Hébergé sur Cloudflare (Worker avec fichiers statiques, réglages dans `wrangler.jsonc`).
 
 ### Backend
 Cloudflare Worker (`worker.js`) + KV (`STATS`), avec en option une base D1 (`DB`) : chaque vote devient alors une transaction. Tests : `node --test test/worker.test.mjs`. Endpoints :
