@@ -9,7 +9,7 @@
   Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-site
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://two-buttons-stats.hkacper111.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://two-buttons-stats.hkacper111.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
 # the copy on the workers.dev address stays out of search results
 https://:version.:subdomain.workers.dev/*

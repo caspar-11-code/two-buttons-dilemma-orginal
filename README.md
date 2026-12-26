@@ -128,7 +128,7 @@ Three hidden discoveries, one-time only:
   - Reading the results never writes anything, so page views cannot use up the daily write limit
   - Country code validation (ISO 3166-1 alpha-2)
 - **Hardened response headers** (`_headers` file):
-  - Content Security Policy: scripts from the site's own files only, no inline code
+  - Content Security Policy: scripts and style sheets from the site's own files only, no inline code
   - HSTS (2 years)
   - X-Frame-Options DENY
   - Cross-Origin-Opener-Policy / Resource-Policy
@@ -146,9 +146,9 @@ Three hidden discoveries, one-time only:
 
 ### Frontend
 **Static files**: no build step, no framework, no dependencies.
-- `index.html`: the markup and the CSS (design tokens, dark and light theme, system fonts)
+- `index.html`: the markup; `styles.css`: the CSS (design tokens, dark and light theme, system fonts)
 - `app.js`: every text and the whole game in plain JavaScript; `theme.js`: the saved theme, before the first paint
-- After a change of a script raise its `?v=` number in `index.html` (browsers keep the files for a few hours)
+- After a change of a script or of `styles.css` raise its `?v=` number in `index.html` (browsers keep the files for a few hours)
 - Buttons only name an action (`data-act="playAgain"`), one listener in `app.js` runs it; inline handlers would be blocked by the CSP
 - SVG drawings: buttons, crowd, icons, dotted world map with 199 countries
 - Canvas API for shareable images
@@ -360,7 +360,7 @@ Web Audio API (bez plików zewnętrznych). Toggle w pasku górnym, domyślnie W�
   - Odczyt wyników niczego nie zapisuje, więc odwiedziny nie zużywają dziennego limitu zapisów
   - Walidacja kodu kraju (ISO 3166-1 alpha-2)
 - **Wzmocnione nagłówki HTTP:**
-  - CSP (skrypty tylko z własnych plików strony, bez kodu w HTML), HSTS (2 lata), X-Frame-Options DENY
+  - CSP (skrypty i arkusze stylów tylko z własnych plików strony, bez kodu w HTML), HSTS (2 lata), X-Frame-Options DENY
   - COOP / Cross-Origin-Resource-Policy
   - Permissions-Policy blokuje geolokację, kamerę, mikrofon, płatności, USB
 - **`.well-known/security.txt`** (RFC 9116)
@@ -374,9 +374,9 @@ Przycisk `?` w pasku górnym otwiera 9-sekcyjny przewodnik. Zlokalizowany w PL/E
 
 ### Frontend
 **Statyczne pliki**: bez build stepu, frameworków, bez zależności.
-- `index.html`: treść i CSS (design tokeny, tryb ciemny i jasny, czcionki systemowe)
+- `index.html`: treść; `styles.css`: CSS (design tokeny, tryb ciemny i jasny, czcionki systemowe)
 - `app.js`: wszystkie teksty i cała gra w czystym JavaScripcie; `theme.js`: zapisany motyw, zanim strona się narysuje
-- Po zmianie skryptu podbij jego numer `?v=` w `index.html`
+- Po zmianie skryptu albo `styles.css` podbij jego numer `?v=` w `index.html`
 - Rysunki SVG: przyciski, tłum, ikony, mapa świata z kropek (199 krajów)
 - Canvas API dla obrazków do udostępniania
 - Web Audio API dla dźwięku
@@ -539,7 +539,7 @@ Trois langues complètes (EN, PL, FR), ~210 clés chacune. Auto-détection, `?la
 - Code pays Cloudflare uniquement ; l'adresse IP est gardée environ une minute, seulement dans le limiteur de requêtes
 - RGPD/GDPR conforme
 - **Worker durci** : CORS restreint, validation Origin/Referer/UUID, limite de requêtes en mémoire (aucune adresse IP enregistrée), un seul vote par identifiant
-- **En-têtes HTTP durcis** : CSP (scripts du site uniquement, aucun code dans le HTML), HSTS (2 ans), X-Frame-Options DENY, COOP, Permissions-Policy
+- **En-têtes HTTP durcis** : CSP (scripts et feuilles de style du site uniquement, aucun code dans le HTML), HSTS (2 ans), X-Frame-Options DENY, COOP, Permissions-Policy
 - **`.well-known/security.txt`** (RFC 9116)
 
 ### ❓ Système d'aide
@@ -550,7 +550,7 @@ Bouton `?` ouvre un guide en 9 sections. Localisé EN/PL/FR.
 ## Architecture
 
 ### Frontend
-Fichiers statiques (`index.html`, `app.js`, `theme.js`), vanilla JS, CSS avec design tokens (thème sombre et clair), polices du système, SVG, Canvas API, Web Audio API. Hébergé sur Cloudflare (Worker avec fichiers statiques, réglages dans `wrangler.jsonc`).
+Fichiers statiques (`index.html`, `styles.css`, `app.js`, `theme.js`), vanilla JS, CSS avec design tokens (thème sombre et clair), polices du système, SVG, Canvas API, Web Audio API. Hébergé sur Cloudflare (Worker avec fichiers statiques, réglages dans `wrangler.jsonc`).
 
 ### Backend
 Cloudflare Worker (`worker.js`) + KV (`STATS`), avec en option une base D1 (`DB`) : chaque vote devient alors une transaction. Le site l'utilise depuis le 25 décembre 2026. Tests : `node --test test/worker.test.mjs`. Endpoints :
